@@ -7,6 +7,7 @@ from disco.api.http import Routes, HTTPClient, APIException
 from disco.util.functional import optional
 from disco.util.logging import LoggingClass
 from disco.util.sanitize import S
+from disco.util.serializer import dumps as json_dumps
 from disco.types.application import InteractionCallbackData, ApplicationCommand, GuildApplicationCommandPermissions, \
     Interaction, InteractionResponse, InteractionFollowupMessage
 from disco.types.automoderation import AutoModerationRule
