@@ -466,6 +466,10 @@ class ComponentTypes:
     RADIO_GROUP = 21
     CHECKBOX_GROUP = 22
     CHECKBOX = 23
+    COLLAPSIBLE = 24
+    OVERFLOW_MENU = 25
+    MENU_ACTION_ITEM = 26
+    COLOR_PICKER = 28
 
 
 class ButtonStyles:
@@ -480,6 +484,25 @@ class ButtonStyles:
 class TextInputStyles:
     SHORT = 1
     PARAGRAPH = 2
+
+
+class SeparatorSpacingSize:
+    SMALL = 1
+    LARGE = 2
+
+
+class MenuActionItemStyle:
+    DEFAULT = 1
+    DANGER = 2
+    LINK = 3
+
+
+class ThumbnailSize:
+    LARGE_RESPONSIVE = 0
+    LARGE = 1
+    MEDIUM_RESPONSIVE = 2
+    MEDIUM = 3
+    SMALL = 4
 
 
 class SelectDefaultValue(SlottedModel):
@@ -505,9 +528,11 @@ class MediaGalleryItem(SlottedModel):
     spoiler = Field(bool)
 
 
-class SeparatorSpacingSize:
-    SMALL = 1
-    LARGE = 2
+class CollapsibleItem(SlottedModel):
+    label = Field(text)
+    description = Field(text)
+    components = ListField(component)
+    expanded = Field(bool)
 
 
 class _MessageComponent(SlottedModel):
@@ -640,6 +665,7 @@ class ThumbnailComponent(BaseComponent):
     media = Field(UnfurledMediaItem)
     description = Field(text)
     spoiler = Field(bool)
+    size = Field(enum(ThumbnailSize),  cast=int)
 
 
 class MediaGalleryComponent(BaseComponent):
@@ -710,6 +736,39 @@ class CheckboxComponent(BaseComponent):
     type = Field(enum(ComponentTypes), cast=int, default=ComponentTypes.CHECKBOX)
     custom_id = Field(text)
     default = Field(bool)
+
+
+class MenuActionItemComponent(BaseComponent):
+    type = Field(enum(ComponentTypes), cast=int, default=ComponentTypes.MENU_ACTION_ITEM)
+    custom_id = Field(text)
+    label = Field(text)
+    style = Field(enum(MenuActionItemStyle))
+    description = Field(text)
+    url = Field(text)
+    emoji = Field(Emoji, create=False)
+    disabled = Field(bool)
+
+
+class OverflowMenuGroup:
+    label = Field(text)
+    components = ListField(component)
+
+
+class OverflowMenuComponent(BaseComponent):
+    type = Field(enum(ComponentTypes), cast=int, default=ComponentTypes.OVERFLOW_MENU)
+    groups = ListField(component)
+
+
+class CollapsibleComponent(BaseComponent):
+    type = Field(enum(ComponentTypes), cast=int, default=ComponentTypes.COLLAPSIBLE)
+    items = ListField(CollapsibleItem)
+
+
+class ColorPickerComponent(BaseComponent):
+    type = Field(enum(ComponentTypes), cast=int, default=ComponentTypes.COLOR_PICKER)
+    custom_id = Field(text)
+    required = Field(bool)
+    default = Field(int, default=None)
 
 
 # TODO: Fix Message Modals ||| FIXED?
