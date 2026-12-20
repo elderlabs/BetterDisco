@@ -79,7 +79,7 @@ class InteractionDataOption(SlottedModel):
 
 
 class InteractionData(SlottedModel):
-    id = Field(snowflake)
+    id = Field(int)
     name = Field(text)
     type = Field(enum(ApplicationCommandTypes))
     resolved = Field(InteractionDataResolved, create=False)
